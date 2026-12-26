@@ -42,7 +42,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing  # macOS
 PowerShell (compare with the line for your file in `SHA256SUMS`):
 
 ```powershell
-(Get-FileHash .\LemonSees-<version>-setup.exe -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\Glinko-<version>-setup.exe -Algorithm SHA256).Hash.ToLower()
 Select-String "setup.exe" .\SHA256SUMS
 ```
 
@@ -61,7 +61,7 @@ with step 1 this ties your file to that workflow run.
 **Step 3. Build provenance** (needs the GitHub CLI)
 
 ```bash
-gh attestation verify LemonSees-<version>-<your-file> --repo Altumptic/Glinko
+gh attestation verify Glinko-<version>-<your-file> --repo Altumptic/Glinko
 ```
 
 Replace the file name with the one you downloaded. Stop if any step fails; do not install the file.
@@ -72,11 +72,13 @@ Pre-releases (`-rc.N`) are published for testing and are never marked "Latest".
 
 ### Windows
 
+Files of release 3.10.1 and earlier are named `LemonSees-<version>-*`; later releases use `Glinko-<version>-*`.
+
 | File | Use it when |
 |---|---|
-| `LemonSees-<version>-setup.exe` | You want a normal installer (it asks whether to install for the current user or all users, and lets you pick the folder) |
-| `LemonSees-<version>-portable.exe` | No install, no admin rights. Data is kept in `LemonSees-data/` next to the exe |
-| `LemonSees-<version>-win-x64.zip` | Same app, unpacked |
+| `Glinko-<version>-setup.exe` | You want a normal installer (it asks whether to install for the current user or all users, and lets you pick the folder) |
+| `Glinko-<version>-portable.exe` | No install, no admin rights. Data is kept in `LemonSees-data/` next to the exe |
+| `Glinko-<version>-win-x64.zip` | Same app, unpacked |
 
 Run the installer after verifying it. If SmartScreen warns, that is the missing Authenticode signature (EX-003); the
 checks in section 1 are your protection.
@@ -85,7 +87,7 @@ Scoop and winget: see [Package managers](#package-managers).
 
 ### macOS
 
-Pick `LemonSees-<version>-arm64.dmg` (Apple silicon) or `LemonSees-<version>-x64.dmg` (Intel). Open the dmg, drag
+Pick `Glinko-<version>-arm64.dmg` (Apple silicon) or `Glinko-<version>-x64.dmg` (Intel). Open the dmg, drag
 Glinko to Applications. macOS blocks the first start: open it once, then choose *System Settings, Privacy & Security, Open
 Anyway*. Do this only after verifying the file.
 
@@ -93,13 +95,13 @@ Anyway*. Do this only after verifying the file.
 
 | File | How |
 |---|---|
-| `LemonSees-<version>-amd64.deb` | `sudo apt install ./LemonSees-<version>-amd64.deb`. The best choice on Ubuntu 24.04 and later: it sets up the browser sandbox |
-| `LemonSees-<version>-x86_64.AppImage` | `chmod +x` and run. Create a `LemonSees-data/` folder next to the file for portable mode. Without FUSE 2 add `--appimage-extract-and-run` |
-| `LemonSees-<version>-linux-x64.tar.gz` | Unpack, run `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox` in the folder, then `./lemonsees` |
+| `Glinko-<version>-amd64.deb` | `sudo apt install ./Glinko-<version>-amd64.deb`. The best choice on Ubuntu 24.04 and later: it sets up the browser sandbox |
+| `Glinko-<version>-x86_64.AppImage` | `chmod +x` and run. Create a `LemonSees-data/` folder next to the file for portable mode. Without FUSE 2 add `--appimage-extract-and-run` |
+| `Glinko-<version>-linux-x64.tar.gz` | Unpack, run `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox` in the folder, then `./lemonsees` |
 
 ### Web mode (Node.js 22.12 or newer)
 
-Download `LemonSees-<version>-web.tar.gz` (verify it first), unpack, and run:
+Download `Glinko-<version>-web.tar.gz` (verify it first), unpack, and run:
 
 ```bash
 npm ci --omit=dev && node server/index.js

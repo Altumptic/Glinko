@@ -273,7 +273,7 @@ credentials. Glinko itself never updates itself and only checks for a newer vers
 
 ## Bare metal with systemd
 
-Install Node.js 22.12 or newer (`node -v`), unpack the web bundle from the release (`LemonSees-<v>-web.tar.gz`, verify it
+Install Node.js 22.12 or newer (`node -v`), unpack the web bundle from the release (`Glinko-<v>-web.tar.gz`, verify it
 first, see [VERIFY.md](../security/VERIFY.md)) to `/opt/lemonsees`, and run `npm ci --omit=dev` there as root (or use the
 bundle as is). The engine binds `127.0.0.2` (explained above) behind the same Caddy or nginx.
 

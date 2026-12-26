@@ -163,14 +163,16 @@ attacks them. The [first-hour guide](docs/GUIDE.md) walks through what Glinko sh
 
 | Platform | Get it | Notes |
 |---|---|---|
-| **Windows** | `LemonSees-<v>-setup.exe` (installer), `-portable.exe` or `.zip` | The portable build needs no installer and no admin rights. Data in `LemonSees-data/` next to the exe. Not Authenticode-signed — [verify](docs/security/VERIFY.md). |
-| **macOS** | `LemonSees-<v>-arm64.dmg` / `-x64.dmg` (or `.zip`) | No Apple certificate, so macOS blocks the first start. [Verify](docs/security/VERIFY.md) the file, open it once, then *System Settings → Privacy & Security → Open Anyway*. |
-| **Linux** | `LemonSees-<v>-x86_64.AppImage`, `.deb` or `.tar.gz` | On Ubuntu 24.04 and later prefer the `.deb`: it sets up the browser sandbox, while the AppImage has to start without it there. AppImage: `chmod +x` and run; create `LemonSees-data/` next to it for fully portable mode. Archive: first `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`. |
-| **Web** | `LemonSees-<v>-web.tar.gz` or `git clone` | Node.js 22.12+: `npm ci && npm run build && npm start` → <http://127.0.0.1:5199> |
+| **Windows** | `Glinko-<v>-setup.exe` (installer), `-portable.exe` or `.zip` | The portable build needs no installer and no admin rights. Data in `LemonSees-data/` next to the exe. Not Authenticode-signed — [verify](docs/security/VERIFY.md). |
+| **macOS** | `Glinko-<v>-arm64.dmg` / `-x64.dmg` (or `.zip`) | No Apple certificate, so macOS blocks the first start. [Verify](docs/security/VERIFY.md) the file, open it once, then *System Settings → Privacy & Security → Open Anyway*. |
+| **Linux** | `Glinko-<v>-x86_64.AppImage`, `.deb` or `.tar.gz` | On Ubuntu 24.04 and later prefer the `.deb`: it sets up the browser sandbox, while the AppImage has to start without it there. AppImage: `chmod +x` and run; create `LemonSees-data/` next to it for fully portable mode. Archive: first `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`. |
+| **Web** | `Glinko-<v>-web.tar.gz` or `git clone` | Node.js 22.12+: `npm ci && npm run build && npm start` → <http://127.0.0.1:5199> |
 | **Docker** | `docker build -t lemonsees .` | See below. Releases also publish `ghcr.io/altumptic/lemonsees:<v>`, which is not open to everyone yet. |
 | **Homebrew** (macOS) | `brew tap altumptic/lemonsees https://github.com/Altumptic/Glinko` and `brew install --cask glinko@beta` | The cask lives in this repository. The old name `lemonsees@beta` still works. Pre-releases only, until 3.9.0 is stable. |
 | **Scoop** (Windows) | `scoop install https://raw.githubusercontent.com/Altumptic/Glinko/main/packaging/scoop/glinko-beta.json` | The old `lemonsees-beta.json` still works. Pre-releases only, until 3.9.0 is stable. |
 | **Arch Linux** | `makepkg -si` in [`packaging/aur/glinko-bin`](packaging/aur/glinko-bin) | Not in the AUR yet. The old `lemonsees-bin` in [`packaging/aur`](packaging/aur) still works; `glinko-bin` replaces it. |
+
+Files of release 3.10.1 and earlier are named `LemonSees-<v>-*`; later releases use `Glinko-<v>-*`.
 
 Every release ships `SHA256SUMS`, a Sigstore signature, GitHub build provenance and an SBOM — see
 [docs/security/VERIFY.md](docs/security/VERIFY.md).

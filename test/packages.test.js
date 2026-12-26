@@ -22,7 +22,7 @@ test("Homebrew: glinko@beta uses the same checksums and files as lemonsees@beta"
   assert.equal(n.sums.length, 2);
   assert.deepEqual(n.sums, o.sums);
   n.sums.forEach((s) => assert.match(s, SHA));
-  assert.match(n.t, /url "https:\/\/github\.com\/Altumptic\/Glinko\/releases\/download\/v#\{version\}\/LemonSees-#\{version\}-#\{arch\}\.dmg"/);
+  assert.match(n.t, /url "https:\/\/github\.com\/Altumptic\/Glinko\/releases\/download\/v#\{version\}\/(?:LemonSees|Glinko)-#\{version\}-#\{arch\}\.dmg"/);
   assert.match(n.t, /app "LemonSees\.app"/);
   assert.match(n.t, /conflicts_with cask: "lemonsees@beta"/);
   assert.match(n.t, /zap trash: "~\/Library\/Application Support\/LemonSees"/);
@@ -39,11 +39,11 @@ test("Scoop: glinko-beta.json mirrors lemonsees-beta.json", () => {
   assert.equal(n.architecture["64bit"].hash, o.architecture["64bit"].hash);
   assert.match(n.architecture["64bit"].hash, SHA);
   assert.equal(n.architecture["64bit"].url, o.architecture["64bit"].url.replace("/LemonSees/", "/Glinko/"));
-  assert.match(n.architecture["64bit"].url, /\/LemonSees-[^/]+-win-x64\.zip$/);
+  assert.match(n.architecture["64bit"].url, /\/(?:LemonSees|Glinko)-[^/]+-win-x64\.zip$/);
   assert.deepEqual(n.shortcuts, [["LemonSees.exe", "Glinko"]]);
 });
 
-test("AUR: glinko-bin replaces lemonsees-bin and keeps the release file names", () => {
+test("AUR: glinko-bin replaces lemonsees-bin and shares its release files", () => {
   const o = read("packaging/aur/PKGBUILD");
   const n = read("packaging/aur/glinko-bin/PKGBUILD");
   assert.match(o, /^pkgname=lemonsees-bin$/m);
@@ -65,7 +65,7 @@ test("winget: Altumptic.Glinko.Beta has the same three files and checksum as the
   for (const s of ["", ".installer", ".locale.en-US"]) assert.match(g(s), /^PackageIdentifier: Altumptic\.Glinko\.Beta$/m);
   const sha = (t) => t.match(/^ {4}InstallerSha256: ([0-9A-F]{64})$/m)[1];
   assert.equal(sha(g(".installer")), sha(l(".installer")));
-  assert.match(g(".installer"), /InstallerUrl: https:\/\/github\.com\/Altumptic\/Glinko\/releases\/download\/v[^/]+\/LemonSees-[^/]+-setup\.exe/);
+  assert.match(g(".installer"), /InstallerUrl: https:\/\/github\.com\/Altumptic\/Glinko\/releases\/download\/v[^/]+\/(?:LemonSees|Glinko)-[^/]+-setup\.exe/);
   assert.match(g(".locale.en-US"), /^PackageName: Glinko$/m);
   assert.match(l(".locale.en-US"), /^PackageName: LemonSees \(pre-release\)$/m);
   assert.equal(g("").match(/^PackageVersion: (.+)$/m)[1], l("").match(/^PackageVersion: (.+)$/m)[1]);

@@ -59,14 +59,18 @@ jobs:
         env:
           V: ${{ inputs.version }}
           TAG: ${{ inputs.tag || 'v3.8.0-rc.2' }}
-        run: echo "V=${V:-${TAG#v}}" >> "$GITHUB_ENV"; ls -l builds
+        # Releases up to 3.10.1 name their files LemonSees-*, later ones Glinko-*.
+        run: |
+          echo "V=${V:-${TAG#v}}" >> "$GITHUB_ENV"
+          if compgen -G "builds/Glinko-*" >/dev/null; then echo "P=Glinko"; else echo "P=LemonSees"; fi >> "$GITHUB_ENV"
+          ls -l builds
 
       - name: Windows installer, portable and zip
         if: runner.os == 'Windows'
         run: |
           rc=0
           B="$(pwd -W)/builds"; DATA="$(cygpath -m "$APPDATA")/LemonSees/config"; APP="$(cygpath -m "$LOCALAPPDATA")/Programs/lemonsees"
-          MSYS2_ARG_CONV_EXCL='*' "$B/LemonSees-$V-setup.exe" /S
+          MSYS2_ARG_CONV_EXCL='*' "$B/$P-$V-setup.exe" /S
           for _ in $(seq 1 120); do [ -f "$APP/LemonSees.exe" ] && [ -f "$APP/Uninstall LemonSees.exe" ] && break; sleep 1; done
           ls "$(dirname "$APP")"
           node scripts/smoke-desktop.mjs setup "$V" "$DATA" "$APP/LemonSees.exe" || rc=1
@@ -75,9 +79,9 @@ jobs:
           [ ! -f "$APP/LemonSees.exe" ] && echo "ok   setup: uninstalls" || { echo "FAIL setup: uninstalls"; rc=1; }
           [ -d "$DATA" ] && echo "ok   setup: data is kept after removal" || { echo "FAIL setup: data is kept after removal"; rc=1; }
           rm -rf "$DATA"
-          mkdir portable && cp "builds/LemonSees-$V-portable.exe" portable/
-          node scripts/smoke-desktop.mjs portable "$V" "$(pwd -W)/portable/LemonSees-data" "$(pwd -W)/portable/LemonSees-$V-portable.exe" || rc=1
-          7z x -y -ozip "builds/LemonSees-$V-win-x64.zip" >/dev/null
+          mkdir portable && cp "builds/$P-$V-portable.exe" portable/
+          node scripts/smoke-desktop.mjs portable "$V" "$(pwd -W)/portable/LemonSees-data" "$(pwd -W)/portable/$P-$V-portable.exe" || rc=1
+          7z x -y -ozip "builds/$P-$V-win-x64.zip" >/dev/null
           node scripts/smoke-desktop.mjs zip "$V" "$DATA" "$(pwd -W)/zip/LemonSees.exe" || rc=1
           exit $rc
 
@@ -85,16 +89,16 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           rc=0; DATA="$HOME/.config/lemonsees/config"
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb "./builds/LemonSees-$V-amd64.deb" >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb "./builds/$P-$V-amd64.deb" >/dev/null
           xvfb-run -a node scripts/smoke-desktop.mjs deb "$V" "$DATA" lemonsees || rc=1
           sudo apt-get remove -y -qq lemonsees >/dev/null
           command -v lemonsees && { echo "FAIL deb: removes"; rc=1; } || echo "ok   deb: removes"
           rm -rf "$DATA"
           # Exactly what the README says: chmod +x and run
-          chmod +x "builds/LemonSees-$V-x86_64.AppImage"
-          xvfb-run -a node scripts/smoke-desktop.mjs appimage "$V" "$DATA" "$PWD/builds/LemonSees-$V-x86_64.AppImage" || rc=1
+          chmod +x "builds/$P-$V-x86_64.AppImage"
+          xvfb-run -a node scripts/smoke-desktop.mjs appimage "$V" "$DATA" "$PWD/builds/$P-$V-x86_64.AppImage" || rc=1
           rm -rf "$DATA"
-          tar -xzf "builds/LemonSees-$V-linux-x64.tar.gz" -C "$RUNNER_TEMP"
+          tar -xzf "builds/$P-$V-linux-x64.tar.gz" -C "$RUNNER_TEMP"
           # Ubuntu 24.04 lets the Chromium sandbox work only through its root-owned helper (README, Install)
           BIN="$(find "$RUNNER_TEMP" -name lemonsees -type f -perm -u+x | head -1)"; BOX="$(dirname "$BIN")/chrome-sandbox"
           sudo chown root:root "$BOX" && sudo chmod 4755 "$BOX"

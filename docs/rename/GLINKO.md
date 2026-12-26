@@ -84,6 +84,10 @@ a second shortcut, lost keychain entry for the vault key).
 I recommend A now and B only with a real installer test run.
 
 ### 5. Release file names: `LemonSees-<version>-*` (and `-core.wasm`, `-sbom.cdx.json`, `-web.tar.gz`)
+**Decided 26 December 2026:** releases after 3.10.1 are named `Glinko-<version>-*`. The app, its `appId`, install and data
+folders do not change, and the update check only links to the release page. Published releases are not renamed. The text
+below is the earlier recommendation.
+
 Used by `release.yml`, `installers.yml`, `packages.yml`, the Homebrew, Scoop, AUR and winget files, `scripts/gen-packages.mjs`,
 `docs/INSTALL.md`, `docs/security/VERIFY.md` and the checksum lines users already hold.
 **Recommendation:** keep them until the next major version. The rename is visible in the release title, the notes and the app.

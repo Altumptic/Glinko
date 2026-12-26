@@ -1,6 +1,6 @@
 // Glinko by Altumptic — десктопна SOC-оболонка для Windows і Linux.
 // Двигун (Express + SSH) живе в цьому ж процесі: закрив вікно — все зупинилось.
-// Портативний режим: дані лежать поруч із LemonSees-*-portable.exe / AppImage у теці LemonSees-data.
+// Портативний режим: дані лежать поруч із Glinko-*-portable.exe / AppImage у теці LemonSees-data.
 import { app, BrowserWindow, Menu, shell, Notification, safeStorage, dialog, session } from "electron";
 import crypto from "node:crypto";
 import path from "node:path";

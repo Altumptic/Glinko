@@ -27,6 +27,8 @@ const sum = (file) => {
   if (!/^[0-9a-f]{64}$/.test(s ?? "")) throw new Error(`no checksum for ${file}`);
   return s;
 };
+// Releases up to 3.10.1 name their files LemonSees-*, later ones Glinko-*: the checksum list says which.
+const prefix = [...sums.keys()].some((f) => f.startsWith(`Glinko-${version}-`)) ? "Glinko" : "LemonSees";
 const write = (file, text) => {
   mkdirSync(dirname(join(root, file)), { recursive: true });
   writeFileSync(join(root, file), text);
@@ -41,10 +43,10 @@ cask "lemonsees${beta ? "@beta" : ""}" do
   arch arm: "arm64", intel: "x64"
 
   version "${version}"
-  sha256 arm:   "${sum(`LemonSees-${version}-arm64.dmg`)}",
-         intel: "${sum(`LemonSees-${version}-x64.dmg`)}"
+  sha256 arm:   "${sum(`${prefix}-${version}-arm64.dmg`)}",
+         intel: "${sum(`${prefix}-${version}-x64.dmg`)}"
 
-  url "${REPO}/releases/download/v#{version}/LemonSees-#{version}-#{arch}.dmg"
+  url "${REPO}/releases/download/v#{version}/${prefix}-#{version}-#{arch}.dmg"
   name "LemonSees"
   desc "Agentless security and infrastructure monitor over SSH"
   homepage "${REPO}"
@@ -71,11 +73,10 @@ cask "glinko${beta ? "@beta" : ""}" do
   arch arm: "arm64", intel: "x64"
 
   version "${version}"
-  sha256 arm:   "${sum(`LemonSees-${version}-arm64.dmg`)}",
-         intel: "${sum(`LemonSees-${version}-x64.dmg`)}"
+  sha256 arm:   "${sum(`${prefix}-${version}-arm64.dmg`)}",
+         intel: "${sum(`${prefix}-${version}-x64.dmg`)}"
 
-  # The release files keep the LemonSees-<version>-* names for now (see docs/rename/GLINKO.md).
-  url "${GLINKO}/releases/download/v#{version}/LemonSees-#{version}-#{arch}.dmg"
+  url "${GLINKO}/releases/download/v#{version}/${prefix}-#{version}-#{arch}.dmg"
   name "Glinko"
   desc "Agentless security and infrastructure monitor over SSH (formerly LemonSees)"
   homepage "https://altumptic.com/products/glinko"
@@ -111,12 +112,12 @@ depends=('alsa-lib' 'at-spi2-core' 'gtk3' 'libsecret' 'nss' 'xdg-utils')
 provides=('lemonsees')
 conflicts=('lemonsees')
 options=('!strip' '!debug')
-source=("$url/releases/download/v$_version/LemonSees-$_version-amd64.deb")
-noextract=("LemonSees-$_version-amd64.deb")
-sha256sums=('${sum(`LemonSees-${version}-amd64.deb`)}')
+source=("$url/releases/download/v$_version/${prefix}-$_version-amd64.deb")
+noextract=("${prefix}-$_version-amd64.deb")
+sha256sums=('${sum(`${prefix}-${version}-amd64.deb`)}')
 
 package() {
-  bsdtar -xOf "$srcdir/LemonSees-$_version-amd64.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
+  bsdtar -xOf "$srcdir/${prefix}-$_version-amd64.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
   # The Chromium sandbox needs its helper to be owned by root with the setuid bit, as the .deb package does
   chown root:root "$pkgdir/opt/LemonSees/chrome-sandbox"
   chmod 4755 "$pkgdir/opt/LemonSees/chrome-sandbox"
@@ -126,7 +127,7 @@ package() {
 }
 `;
 write("packaging/aur/PKGBUILD", aur);
-// The release files keep the LemonSees-<version>-* names and /opt/LemonSees for now; only the package identity and the repository change.
+// The installed app keeps /opt/LemonSees; only the package identity, the repository and the release file names change.
 const swap = (text, from, to) => {
   if (!text.includes(from)) throw new Error(`PKGBUILD template changed: ${from}`);
   return text.replace(from, to);
@@ -144,7 +145,7 @@ const scoop = (base, repo, shortcutName, notes) =>
       homepage: repo,
       license: "MIT",
       notes,
-      architecture: { "64bit": { url: `${repo}/releases/download/${tag}/LemonSees-${version}-win-x64.zip`, hash: sum(`LemonSees-${version}-win-x64.zip`) } },
+      architecture: { "64bit": { url: `${repo}/releases/download/${tag}/${prefix}-${version}-win-x64.zip`, hash: sum(`${prefix}-${version}-win-x64.zip`) } },
       shortcuts: [["LemonSees.exe", shortcutName]],
     },
     null,
@@ -160,7 +161,7 @@ write(
 );
 
 // winget: три файли, як вимагає репозиторій Microsoft. Підпис інсталятора там не обов'язковий; подання (PR у microsoft/winget-pkgs) робить власник.
-// Same three files for the old and the new identifier. Installer URLs and asset names stay those of the existing release files.
+// Same three files for the old and the new identifier. Both point at the same release files.
 const wingetSet = (id, repo, packageName) => {
   const manifest = (name, type, lines) =>
     write(
@@ -182,8 +183,8 @@ const wingetSet = (id, repo, packageName) => {
     "Scope: user",
     "Installers:",
     "  - Architecture: x64",
-    `    InstallerUrl: ${repo}/releases/download/${tag}/LemonSees-${version}-setup.exe`,
-    `    InstallerSha256: ${sum(`LemonSees-${version}-setup.exe`).toUpperCase()}`,
+    `    InstallerUrl: ${repo}/releases/download/${tag}/${prefix}-${version}-setup.exe`,
+    `    InstallerSha256: ${sum(`${prefix}-${version}-setup.exe`).toUpperCase()}`,
   ]);
   manifest(`${id}.locale.en-US`, "defaultLocale", [
     "PackageLocale: en-US",
