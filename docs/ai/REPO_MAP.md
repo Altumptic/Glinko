@@ -16,7 +16,7 @@ Regenerate: `npm run docs:map`. CI fails if this file is stale. For meaning and 
 | `CONTRIBUTING.md` | Contributing to Glinko |
 | `CONTRIBUTORS.md` | Contributors |
 | `DESIGN.md` | Glinko by Altumptic — Design Spec |
-| `README.md` | Glinko |
+| `README.md` |  |
 | `SECURITY.md` | Security Policy |
 | `SUPPORT.md` | Getting help with Glinko |
 | `bench/compare/lab.mjs` | Comparison lab: Glinko against the tools people use for the same jobs on one Linux server. |
