@@ -1,5 +1,15 @@
 # Security Policy
 
+> [!WARNING]
+> **Support for Glinko ends on 31 December 2026.** After that day there are no new versions and no
+> security fixes, for any version and at any severity. Do not expect a fix. The timelines and promises
+> below apply only until then. The code stays under the [MIT license](LICENSE). [What ends and why](https://altumptic.com/2027#tools).
+>
+> **If you use it:** Glinko holds an SSH way into your servers. Stop it and remove its key from
+> `authorized_keys` on each server (on Windows also check `administrators_authorized_keys`). If it signs in
+> with a password, change that password. If you installed its optional agent, remove its cron line and
+> `~/.lemonsees-agent`. Then move to a tool that is still maintained.
+
 Glinko is built and maintained by **[Altumptic](https://altumptic.com)**.
 We take the security of a security product seriously — thank you for helping keep it safe.
 
@@ -47,17 +57,16 @@ Built to Strata 1.1 (the Altumptic Product Security Baseline), class **PSB-B**, 
 
 | Version | Supported |
 |---|---|
-| 3.10.x — stable from 2026-12-24 | ✅ 3.10.1 is the latest stable: all fixes (security fixes until December 2031). 3.10.0 can lose your proxy settings when a backup is restored: update |
-| 3.9.x — stable from 2026-12-23 | ⚠️ security and data-loss fixes until 2027-03-24 (90 days after 3.10) |
+| 3.10.x — stable from 2026-12-24 | ✅ 3.10.1 is the latest stable: all fixes, until 31 December 2026. 3.10.0 can lose your proxy settings when a backup is restored: update |
+| 3.9.x — stable from 2026-12-23 | ⚠️ security and data-loss fixes until 2026-12-31 |
 | 3.8.0 and 3.9.0 release candidates, and the unpublished 3.9.0 tag | ❌ superseded: pre-releases get no backports |
-| 3.7.x | ⚠️ security and data-loss fixes until 2027-03-23 (90 days after 3.9). It has the address leak fixed in 3.9.1: update if you use Tor or a proxy |
-| 3.4.x | ⚠️ security and data-loss fixes until 2027-03-18 (90 days after 3.7.0) |
+| 3.7.x | ⚠️ security and data-loss fixes until 2026-12-31. It has the address leak fixed in 3.9.1: update if you use Tor or a proxy |
+| 3.4.x | ⚠️ security and data-loss fixes until 2026-12-31 |
 | < 3.4 | ❌ please upgrade |
 
-**Support period: at least five years, until December 2031.** Until then Glinko gets security fixes free of charge. They come in
-the newest stable version; older versions get them only for the time shown in the table, so please update. The promise covers security
-fixes, not new features or response times. Decided on 2026-12-20; background:
-[docs/compliance/CRA.md](docs/compliance/CRA.md#support-period-article-138).
+**Support ends on 31 December 2026, for every version.** An earlier version of this page, dated 20 December
+2026, promised security fixes until December 2031. That promise was withdrawn on 27 December 2026. After
+31 December 2026 no version gets security fixes.
 
 ## If a vulnerability is being exploited
 

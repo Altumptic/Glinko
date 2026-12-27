@@ -1,3 +1,13 @@
+> [!WARNING]
+> **Support for Glinko ends on 31 December 2026.** After that day there are no new versions and no
+> security fixes. This replaces the earlier promise of
+> security fixes until December 2031. The code stays under the [MIT license](LICENSE). [What ends and why](https://altumptic.com/2027#tools).
+>
+> **If you use it:** Glinko holds an SSH way into your servers. Stop it and remove its key from
+> `authorized_keys` on each server (on Windows also check `administrators_authorized_keys`). If it signs in
+> with a password, change that password. If you installed its optional agent, remove its cron line and
+> `~/.lemonsees-agent`. Then move to a tool that is still maintained.
+
 <div align="center">
 
 <picture>

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Support for Glinko ends on 31 December 2026** (announced 27 December 2026). After that day there are no new
+  versions and no security fixes; this withdraws the earlier promise of fixes until December 2031. What to do:
+  [README](README.md) and [altumptic.com/2027#tools](https://altumptic.com/2027#tools).
+
 ## v3.10.1 — 2026-12-25 (stable)
 
 **Update if you use Tor, a proxy or a bastion host.** In 3.10.0 and earlier, restoring a full backup that was made without a proxy
