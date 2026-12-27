@@ -14,7 +14,7 @@ Before you post logs or output, remove real IP addresses and host names.
 **Include:** the version (`lemonsees --version`, or *Settings → About*), the system you run it on, the systems you monitor, and what you
 expected to see.
 
-**How long it is supported:** security fixes for at least five years, until December 2031; the table of versions is in
+**How long it is supported:** until 31 December 2026. After that day there are no new versions and no security fixes; see
 [SECURITY.md](SECURITY.md#supported-versions). There is no promise about response times: Glinko is maintained by a small team.
 
 Before you install: [docs/INSTALL.md](docs/INSTALL.md) and [how to verify a download](docs/security/VERIFY.md).
