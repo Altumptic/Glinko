@@ -434,9 +434,9 @@ export default function SettingsPage() {
                     <ExtLink href="https://altumptic.com/.well-known/pgp-key.txt">/.well-known/pgp-key.txt</ExtLink>
                   </dd>
                   <dt className="text-muted-foreground">Fingerprint</dt>
-                  <dd className="mono break-all text-[13px]">117B A978 F332 80B5 12EE 84B5 D278 3C4F DE43 0CA6</dd>
+                  <dd className="mono break-all text-[13px]">36E6 4B62 5FF7 D266 0A12 A4FF 0718 3BF4 7A34 168C</dd>
                   <dt className="text-muted-foreground">Key type</dt>
-                  <dd>Ed25519 / Cv25519 · expires 13 Oct 2028</dd>
+                  <dd>Ed25519 / Cv25519 · expires 26 Dec 2028</dd>
                   <dt className="text-muted-foreground">E-mail</dt>
                   <dd>
                     <ExtLink href="mailto:security@altumptic.com">security@altumptic.com</ExtLink>
