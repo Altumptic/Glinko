@@ -478,7 +478,7 @@ from 3.6.0-rc.1 is included.
   pre-release to a stable user, downloads nothing. Listed in the outbound inventory. (CRA Annex I 2(c).)
 - **Keep closed incidents for N days** (*Settings → SOC*): closed incidents older than that are deleted; open ones never
   are. Off by default, so an upgrade deletes nothing by itself. (GDPR storage limitation.)
-- **Support contact:** altumptic@gmail.com for support, test results and vulnerability reports, in SECURITY.md,
+- **Support contact:** contact@altumptic.com for support and test results, security@altumptic.com for vulnerability reports, in SECURITY.md,
   `/.well-known/security.txt`, the README, the issue chooser and the About screen.
 - **Polish translation completed** (all 1015 interface strings). Russian and Chinese stay partial and say so in the
   language list.
