@@ -268,7 +268,7 @@ Built to Strata 1.1 (ALT-65, the Altumptic Product Security Baseline), class B (
 - [Security design notes](docs/security/SECURITY-NOTES.md) — trust boundaries, cryptography, data inventory, known limits
 - [Threat model & non-goals](docs/security/THREAT-MODEL.md)
 - [Verify a release](docs/security/VERIFY.md)
-- [Vulnerability disclosure](SECURITY.md) — `/.well-known/security.txt`, PGP `117B A978 F332 80B5 12EE 84B5 D278 3C4F DE43 0CA6`
+- [Vulnerability disclosure](SECURITY.md) — `/.well-known/security.txt`, PGP `36E6 4B62 5FF7 D266 0A12 A4FF 0718 3BF4 7A34 168C`
 
 Labels mean exactly this: **SIGNED** — release checksums signed with Sigstore by this repo's release workflow (binaries
 are not Authenticode-signed). **ATTESTED** — GitHub build provenance. **SBOM** — CycloneDX attached. **NO-TELEMETRY** —

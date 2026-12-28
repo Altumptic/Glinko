@@ -25,7 +25,7 @@ message with the key below or send only a short note and we will move to a priva
 | | |
 |---|---|
 | Key | [`public/.well-known/pgp-key.txt`](public/.well-known/pgp-key.txt) |
-| Fingerprint | `117B A978 F332 80B5 12EE 84B5 D278 3C4F DE43 0CA6` |
+| Fingerprint | `36E6 4B62 5FF7 D266 0A12 A4FF 0718 3BF4 7A34 168C` |
 
 Please include the affected version, steps to reproduce and the impact. We aim to acknowledge a report within
 **72 hours** and to agree a disclosure timeline with you (default: 90 days, shorter if the issue is being exploited).
