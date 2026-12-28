@@ -110,22 +110,22 @@ jobs:
       - name: Package web bundle
         run: |
           V=$(node -p "require('./package.json').version")
-          mkdir -p out/LemonSees-$V-web
-          cp -r dist server package.json package-lock.json lemonsees.sh LemonSees.bat LICENSE NOTICE THIRD-PARTY-LICENSES.md README.md SECURITY.md out/LemonSees-$V-web/
-          tar -C out -czf LemonSees-$V-web.tar.gz LemonSees-$V-web
+          mkdir -p out/Glinko-$V-web
+          cp -r dist server package.json package-lock.json lemonsees.sh LemonSees.bat LICENSE NOTICE THIRD-PARTY-LICENSES.md README.md SECURITY.md out/Glinko-$V-web/
+          tar -C out -czf Glinko-$V-web.tar.gz Glinko-$V-web
       - name: SBOM (CycloneDX, production dependencies)
         run: |
           V=$(node -p "require('./package.json').version")
-          npx --yes @cyclonedx/cyclonedx-npm@1.19.3 --omit dev --output-format JSON --output-file LemonSees-$V-sbom.cdx.json
+          npx --yes @cyclonedx/cyclonedx-npm@1.19.3 --omit dev --output-format JSON --output-file Glinko-$V-sbom.cdx.json
       - name: The core as its own file, so that anyone can compare it with their own build
-        run: cp server/core/lemonsees_core.wasm "LemonSees-$(node -p "require('./package.json').version")-core.wasm"
+        run: cp server/core/lemonsees_core.wasm "Glinko-$(node -p "require('./package.json').version")-core.wasm"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: web
           path: |
-            LemonSees-*-core.wasm
-            LemonSees-*-web.tar.gz
-            LemonSees-*-sbom.cdx.json
+            Glinko-*-core.wasm
+            Glinko-*-web.tar.gz
+            Glinko-*-sbom.cdx.json
 
   # A build that does not install, start, keep its data and shut down cleanly is not published
   install:

@@ -1,5 +1,7 @@
 # Verify a Glinko release (formerly LemonSees)
 
+Files of release 3.10.1 and earlier are named `LemonSees-<version>-*`; later releases use `Glinko-<version>-*`.
+
 > **Which name to use.** On 21 December 2026 LemonSees was renamed **Glinko** and the repository `Altumptic/LemonSees` became
 > `Altumptic/Glinko` (old addresses redirect). The signature and the build provenance record the repository name **at build time**:
 >
@@ -18,7 +20,7 @@ Every release from **v3.1.0** ships with:
 | `SHA256SUMS` | checksums of every binary and archive |
 | `SHA256SUMS.sigstore.json` | Sigstore signature of `SHA256SUMS`, made by the GitHub Actions release workflow of `Altumptic/Glinko` (keyless, OIDC) |
 | GitHub attestation | build provenance: which workflow, commit and runner produced each binary |
-| `LemonSees-<v>-sbom.cdx.json` | CycloneDX SBOM of production dependencies |
+| `Glinko-<v>-sbom.cdx.json` | CycloneDX SBOM of production dependencies |
 
 Windows builds are **not Authenticode-signed** (see exception EX-003) — SmartScreen may warn. Verify with the steps below.
 
@@ -31,7 +33,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 PowerShell:
 
 ```powershell
-(Get-FileHash .\LemonSees-<version>-portable.exe -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\Glinko-<version>-portable.exe -Algorithm SHA256).Hash.ToLower()
 Select-String "portable.exe" .\SHA256SUMS
 ```
 
@@ -51,17 +53,17 @@ cosign verify-blob SHA256SUMS \
 ## 3. Build provenance (GitHub attestation)
 
 ```bash
-gh attestation verify LemonSees-<version>-portable.exe --repo Altumptic/Glinko
-gh attestation verify LemonSees-<version>-x86_64.AppImage --repo Altumptic/Glinko
+gh attestation verify Glinko-<version>-portable.exe --repo Altumptic/Glinko
+gh attestation verify Glinko-<version>-x86_64.AppImage --repo Altumptic/Glinko
 ```
 
 ## 4. Dependencies (SBOM)
 
 ```bash
-jq '.components | length' LemonSees-<version>-sbom.cdx.json
+jq '.components | length' Glinko-<version>-sbom.cdx.json
 ```
 
-Feed the SBOM to your scanner (e.g. `grype sbom:LemonSees-<version>-sbom.cdx.json`).
+Feed the SBOM to your scanner (e.g. `grype sbom:Glinko-<version>-sbom.cdx.json`).
 
 ## 5. From source
 
@@ -73,12 +75,12 @@ npm ci && npm test && npm run build
 
 The packages are not bit-for-bit reproducible yet (Electron packaging); the source build plus tests is the reference.
 
-**The analysis core is reproducible** (since 3.9.0). Each release contains `LemonSees-<v>-core.wasm`, and every package contains the same
+**The analysis core is reproducible** (since 3.9.0). Each release contains `Glinko-<v>-core.wasm`, and every package contains the same
 file. On Linux x86-64 with the toolchain from `core/rust-toolchain.toml`:
 
 ```bash
 npm run build:core                              # prints the SHA-256
-sha256sum server/core/lemonsees_core.wasm       # must equal the line for LemonSees-<v>-core.wasm in SHA256SUMS
+sha256sum server/core/lemonsees_core.wasm       # must equal the line for Glinko-<v>-core.wasm in SHA256SUMS
 ```
 
 CI builds it twice in different folders and stops if the results differ. A build on Windows or macOS can give a different file.

@@ -121,7 +121,7 @@
       "!node_modules/react-dom/**",
       "!node_modules/scheduler/**"
     ],
-    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Glinko-${version}-${os}-${arch}.${ext}",
     "win": {
       "target": [
         "nsis",
@@ -132,18 +132,18 @@
       "legalTrademarks": "Glinko by Altumptic"
     },
     "portable": {
-      "artifactName": "${productName}-${version}-portable.exe",
+      "artifactName": "Glinko-${version}-portable.exe",
       "useZip": true
     },
     "nsis": {
-      "artifactName": "${productName}-${version}-setup.exe",
+      "artifactName": "Glinko-${version}-setup.exe",
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "deleteAppDataOnUninstall": false
     },
     "deb": {
-      "artifactName": "${productName}-${version}-${arch}.deb"
+      "artifactName": "Glinko-${version}-${arch}.deb"
     },
     "mac": {
       "target": [
@@ -157,7 +157,7 @@
       "gatekeeperAssess": false
     },
     "dmg": {
-      "artifactName": "${productName}-${version}-${arch}.dmg"
+      "artifactName": "Glinko-${version}-${arch}.dmg"
     },
     "linux": {
       "target": [
@@ -173,7 +173,7 @@
       "executableName": "lemonsees"
     },
     "appImage": {
-      "artifactName": "${productName}-${version}-${arch}.AppImage"
+      "artifactName": "Glinko-${version}-${arch}.AppImage"
     },
     "npmRebuild": false
   },
