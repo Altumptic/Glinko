@@ -1,0 +1,94 @@
+name: Publish packages
+
+# Syncs generated Homebrew casks to Altumptic/homebrew-tap and AUR files (PKGBUILD + .SRCINFO)
+# to aur.archlinux.org/lemonsees-bin.git. Each job skips cleanly if its secret is not configured yet.
+on:
+  push:
+    branches: ["main"]
+    paths: ["Casks/**", "packaging/aur/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew-tap:
+    name: Sync Homebrew tap
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Push casks to Altumptic/homebrew-tap
+        env:
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          TAP_REPO: ${{ vars.HOMEBREW_TAP_REPO || 'Altumptic/homebrew-tap' }}
+          GIT_NAME: ${{ vars.PKG_GIT_NAME || 'Altumptic' }}
+          GIT_EMAIL: ${{ vars.PKG_GIT_EMAIL || 'support@altumptic.com' }}
+        run: |
+          if [ -z "$HOMEBREW_TAP_TOKEN" ]; then
+            echo "HOMEBREW_TAP_TOKEN is not configured; skipping Homebrew tap sync."
+            exit 0
+          fi
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          # Supply token via extraheader so it is never stored in .git/config or echoed
+          AUTH="$(printf 'x-access-token:%s' "$HOMEBREW_TAP_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" clone --depth 1 "https://github.com/$TAP_REPO.git" "$tmp/tap"
+          mkdir -p "$tmp/tap/Casks"
+          cp Casks/*.rb "$tmp/tap/Casks/"
+          cd "$tmp/tap"
+          git config user.name "$GIT_NAME"
+          git config user.email "$GIT_EMAIL"
+          git add Casks/*.rb
+          if git diff --cached --quiet; then
+            echo "Homebrew tap is already up to date."
+            exit 0
+          fi
+          git commit -m "Update LemonSees casks from $GITHUB_SHA"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" push origin HEAD:main
+
+  aur:
+    name: Push AUR package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Push PKGBUILD and .SRCINFO to aur.archlinux.org
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+          AUR_PKG: ${{ vars.AUR_PACKAGE_NAME || 'lemonsees-bin' }}
+          GIT_NAME: ${{ vars.PKG_GIT_NAME || 'Altumptic' }}
+          GIT_EMAIL: ${{ vars.PKG_GIT_EMAIL || 'support@altumptic.com' }}
+        run: |
+          if [ -z "$AUR_SSH_PRIVATE_KEY" ]; then
+            echo "AUR_SSH_PRIVATE_KEY is not configured; skipping AUR publish."
+            exit 0
+          fi
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          trap 'rm -f "$HOME/.ssh/aur" "$HOME/.ssh/known_hosts"' EXIT
+          printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > "$HOME/.ssh/aur"
+          chmod 600 "$HOME/.ssh/aur"
+          # Fail closed unless the official Arch Linux AUR Ed25519 host key matches
+          ssh-keyscan -t ed25519 aur.archlinux.org > "$HOME/.ssh/known_hosts"
+          EXPECTED_FP="SHA256:RFzBCUItH9LZS0cKB5UE6ceAYhBD5C8GeOBip8Z11+4"
+          if ! ssh-keygen -lf "$HOME/.ssh/known_hosts" | grep -qF "$EXPECTED_FP"; then
+            echo "AUR SSH host key fingerprint mismatch!" >&2
+            exit 1
+          fi
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp" "$HOME/.ssh/aur" "$HOME/.ssh/known_hosts"' EXIT
+          git clone "ssh://aur@aur.archlinux.org/${AUR_PKG}.git" "$tmp/aur"
+          cp packaging/aur/PKGBUILD packaging/aur/.SRCINFO "$tmp/aur/"
+          cd "$tmp/aur"
+          git config user.name "$GIT_NAME"
+          git config user.email "$GIT_EMAIL"
+          git add PKGBUILD .SRCINFO
+          if git diff --cached --quiet; then
+            echo "AUR package is already up to date."
+            exit 0
+          fi
+          PKGVER="$(sed -n 's/^_version=//p' PKGBUILD)"
+          git commit -m "Update ${AUR_PKG} to ${PKGVER}"
+          git push origin HEAD:master

@@ -144,7 +144,7 @@ FIM drift, Wazuh data and agents — all generated locally; demo IPs come from d
 | **Linux** | `LemonSees-<v>-x86_64.AppImage`, `.deb` or `.tar.gz` | On Ubuntu 24.04 and later prefer the `.deb`: it sets up the browser sandbox, while the AppImage has to start without it there. AppImage: `chmod +x` and run; create `LemonSees-data/` next to it for fully portable mode. Archive: first `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`. |
 | **Web** | `LemonSees-<v>-web.tar.gz` or `git clone` | Node.js 22.12+: `npm ci && npm run build && npm start` → <http://127.0.0.1:5199> |
 | **Docker** | `docker build -t lemonsees .` | See below. Releases also publish `ghcr.io/altumptic/lemonsees:<v>`, which is not open to everyone yet. |
-| **Homebrew** (macOS) | `brew tap altumptic/lemonsees https://github.com/Altumptic/LemonSees` and `brew install --cask lemonsees@beta` | The cask lives in this repository. Pre-releases only, until 3.8.0 is stable. |
+| **Homebrew** (macOS) | `brew tap altumptic/tap` and `brew install --cask lemonsees@beta` | Published via [Altumptic/homebrew-tap](https://github.com/Altumptic/homebrew-tap). Pre-releases only, until 3.8.0 is stable. |
 | **Scoop** (Windows) | `scoop install https://raw.githubusercontent.com/Altumptic/LemonSees/main/packaging/scoop/lemonsees-beta.json` | Pre-releases only, until 3.8.0 is stable. |
 | **Arch Linux** | `makepkg -si` in [`packaging/aur`](packaging/aur) | Not in the AUR yet. |
 
@@ -267,8 +267,8 @@ Design system: [DESIGN.md](DESIGN.md) · Changes: [CHANGELOG.md](CHANGELOG.md) �
 | Check it against Strata, ISO 27001, GDPR, NIS2, the CRA or WCAG | [docs/compliance/README.md](docs/compliance/README.md) (alignment, not certification; every fact dated, sources in [SOURCES.md](docs/compliance/SOURCES.md)) |
 | Contribute code or docs | [CONTRIBUTING.md](CONTRIBUTING.md) · [development guide](docs/DEVELOPMENT.md) |
 | Ask a question or share a setup | [GitHub Discussions](https://github.com/Altumptic/LemonSees/discussions) |
-| Report a security issue | [SECURITY.md](SECURITY.md): private advisory or altumptic@gmail.com (never a public issue) |
-| Get support or send test results | altumptic@gmail.com · [issues](https://github.com/Altumptic/LemonSees/issues) |
+| Report a security issue | [SECURITY.md](SECURITY.md): private advisory or security@altumptic.com (never a public issue) |
+| Get support or send test results | support@altumptic.com · [issues](https://github.com/Altumptic/LemonSees/issues) |
 
 Community standards: [Code of Conduct](CODE_OF_CONDUCT.md).
 

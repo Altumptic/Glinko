@@ -219,3 +219,18 @@ jobs:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true
+      - name: Push to Docker Hub (when configured)
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_REPO || 'altumptic/lemonsees' }}
+        run: |
+          if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+            echo "Docker Hub secrets not configured; skipping Docker Hub push."
+            exit 0
+          fi
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          trap 'docker logout || true' EXIT
+          docker tag "$IMAGE:$VERSION" "$DOCKERHUB_IMAGE:$VERSION"
+          for i in 1 2 3; do docker push "$DOCKERHUB_IMAGE:$VERSION" && break; [ "$i" = 3 ] && exit 1; sleep 20; done
+          case "$VERSION" in *-*) ;; *) docker tag "$IMAGE:$VERSION" "$DOCKERHUB_IMAGE:latest"; for i in 1 2 3; do docker push "$DOCKERHUB_IMAGE:latest" && break; [ "$i" = 3 ] && exit 1; sleep 20; done;; esac

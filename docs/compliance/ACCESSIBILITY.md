@@ -48,4 +48,4 @@ conformance claim is made either way.
 
 Start the UI (`npm run dev`), turn on demo mode, load `axe-core` into the page and run it on each route with the tags
 above. Report a problem through [SECURITY.md](../../SECURITY.md#support-test-reports-and-questions) or
-altumptic@gmail.com.
+support@altumptic.com.

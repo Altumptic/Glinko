@@ -13,6 +13,18 @@ because real logs look different from ours: different distributions, syslog setu
 Time from install to the first useful screen is one of the things we want to measure. Please note roughly how long it
 took.
 
+## Quick read-only validation script
+
+To run every read-only check over SSH and get a redacted Markdown report ready for [VALIDATION.md](VALIDATION.md) (no failed logins, no changes on the server):
+
+```bash
+node scripts/validate-real-server.mjs --host <server> --user <readonly-user> --key ~/.ssh/id_ed25519 --compare-fallback --out report.md
+# or reuse an existing alias from ~/.ssh/config:
+node scripts/validate-real-server.mjs --ssh-config my-vps --compare-fallback --out report.md
+```
+
+The script strips IPs, hostnames, usernames and key fingerprints before printing, checks that local data files start with `LSENC2:`, and removes its temporary config folder on exit.
+
 ## Alerts and encryption (new in 3.6.0-rc.1)
 
 The quickest useful test is the 30-minute protocol in [VALIDATION.md](VALIDATION.md#protocol-for-the-alerts-about-30-minutes-one-server-you-own):
@@ -30,7 +42,7 @@ It only reads data. See [features/ssh-hygiene.md](features/ssh-hygiene.md) for w
 
 ## What to report
 
-Open an issue, or write to altumptic@gmail.com, with the details below. Please **do not** attach raw logs or real IP
+Open an issue, or write to support@altumptic.com, with the details below. Please **do not** attach raw logs or real IP
 addresses. A security problem goes to [SECURITY.md](../SECURITY.md), not to a public issue.
 
 - System and version (`cat /etc/os-release`, `winver`, `sw_vers`, `uname -a`), OpenSSH version (`ssh -V`).

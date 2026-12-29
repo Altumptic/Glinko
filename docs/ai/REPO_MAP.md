@@ -9,6 +9,7 @@ Regenerate: `npm run docs:map`. CI fails if this file is stale. For meaning and 
 | `.github/workflows/datadog-synthetics.yml` | This workflow will trigger Datadog Synthetic tests within your Datadog organisation |
 | `.github/workflows/installers.yml` | Installs every desktop build on a clean machine, starts it, restarts it and removes it (scripts/smoke-desktop.mjs). |
 | `.github/workflows/packages.yml` | The Homebrew cask, the AUR package and the Scoop manifest in this repository really install and start the published release; |
+| `.github/workflows/publish-packages.yml` | Syncs generated Homebrew casks to Altumptic/homebrew-tap and AUR files (PKGBUILD + .SRCINFO) |
 | `.github/workflows/release.yml` | Тег v* → портативні збірки Windows/Linux + веб-архів, а також докази автентичності (Altumptic PSB §3): |
 | `AGENTS.md` | AGENTS.md — LemonSees (read this first, then stop exploring) |
 | `CHANGELOG.md` | Changelog |
@@ -79,6 +80,7 @@ Regenerate: `npm run docs:map`. CI fails if this file is stale. For meaning and 
 | `scripts/smoke-tor.sh` | Starts the strict Tor setup from the compose files and checks that the engine has no way out except the Tor container. |
 | `scripts/validate-distros.mjs` | The whole engine against a real sshd on one Linux distribution, over the network, with real failed logins. |
 | `scripts/validate-host.mjs` | Runs the REAL collectors against a real system and compares their answers with independent sources. No SSH and no mocks: |
+| `scripts/validate-real-server.mjs` | Read-only validation of LemonSees against a real SSH server; prints a redacted Markdown report for docs/VALIDATION.md. |
 | `scripts/validate-ssh.mjs` | End-to-end validation: the real engine, a real sshd, real failed logins. Nothing is mocked. |
 | `scripts/world-dots.mjs` | Генерує src/lib/worldDots.ts — крапкову маску суші (equirectangular) для карти атак. |
 | `server/agent.js` | Опційний агент LemonSees: легкий POSIX-sh колектор (лише читання, без root, без демонів). |
@@ -228,5 +230,6 @@ Regenerate: `npm run docs:map`. CI fails if this file is stale. For meaning and 
 | `test/tor-deploy.test.js` | Статична перевірка Tor-розгортання: torrc, compose-файли, entrypoint. Контейнерів тут не запускаємо. |
 | `test/tor-privacy.test.js` | Tor / проксі: ніщо не йде напряму, ім'я резолвить проксі, окреме коло на ціль, відбиток двигуна. |
 | `test/updates.test.js` | Ручна перевірка оновлень: порівняння версій за SemVer і вибір релізу за каналом (PSB versioning §2). |
+| `test/validate-real-server.test.js` | Unit tests for scripts/validate-real-server.mjs pure redaction, parsing and report formatting helpers. |
 | `test/version.test.js` | PSB versioning §1.4: одна правда про версію; `--version` друкує номер і коміт і нічого не створює й не запускає. |
 | `test/workflows.test.js` | Ланцюг постачання: кожна стороння дія закріплена повним SHA, а скрипти встановлення залежностей у збірці не запускаються. |

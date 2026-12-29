@@ -125,7 +125,7 @@ if (!gotLock) {
       useOsVault();
       await import("../server/index.js");
     } catch (e) {
-      dialog.showErrorBox("LemonSees", `LemonSees could not open its encrypted data and stopped so that nothing is overwritten.\n\n${e?.message || e}\n\nData folder: ${configDir}\nHelp: altumptic@gmail.com (never send keys or passwords).`);
+      dialog.showErrorBox("LemonSees", `LemonSees could not open its encrypted data and stopped so that nothing is overwritten.\n\n${e?.message || e}\n\nData folder: ${configDir}\nHelp: support@altumptic.com (never send keys or passwords).`);
       app.exit(1);
       return;
     }

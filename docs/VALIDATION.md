@@ -79,6 +79,14 @@ table execute the scripts locally. The distributions were later covered over SSH
 
 ## Method
 
+To automate a read-only run against a real server and generate a redacted table row plus per-scan timings, use:
+
+```bash
+node scripts/validate-real-server.mjs --ssh-config <alias> --compare-fallback
+```
+
+See [TESTING.md](TESTING.md#quick-read-only-validation-script) for all flags.
+
 For each host:
 
 1. Record the environment: distribution, kernel, OpenSSH version (`ssh -V`), where SSH logs live

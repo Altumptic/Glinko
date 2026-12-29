@@ -46,6 +46,8 @@ If a new dependency has an unknown or copyleft licence, the build and CI fail. A
 ## After the release
 
 - Check that every expected asset is present: `gh release view vX.Y.Z --json assets`.
+- Run `node scripts/gen-packages.mjs vX.Y.Z` and commit `Casks/`, `packaging/aur/` (`PKGBUILD` + `.SRCINFO`), `packaging/scoop/` and `packaging/winget/`. Pushing to `main` triggers `.github/workflows/publish-packages.yml` to sync `Altumptic/homebrew-tap` and the AUR (when `HOMEBREW_TAP_TOKEN` / `AUR_SSH_PRIVATE_KEY` are configured).
+- When `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` are set, `release.yml` also mirrors the smoke-tested image to Docker Hub (`altumptic/lemonsees`).
 - Verify one artifact yourself with [security/VERIFY.md](security/VERIFY.md).
 - If an asset is missing, fix the workflow and cut a new PATCH version. Do not replace assets on an existing release.
 

@@ -46,7 +46,9 @@ jobs:
             pacman -Syu --noconfirm --quiet base-devel nodejs xorg-server-xvfb xorg-xauth dbus >/dev/null
             useradd -m u && echo "u ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/u
             cp -r /src/packaging/aur /home/u/pkg && mkdir /home/u/run && cp -r /src/scripts /home/u/run/ && chown -R u /home/u
-            cd /home/u/pkg && sudo -u u makepkg -si --noconfirm
+            cd /home/u/pkg
+            diff -u <(grep -v "^#\|^$" .SRCINFO) <(sudo -u u makepkg --printsrcinfo | grep -v "^#\|^$")
+            sudo -u u makepkg -si --noconfirm
             V=$(. ./PKGBUILD; echo "$_version")
             cd /home/u/run && sudo -u u xvfb-run -a dbus-run-session -- node scripts/smoke-desktop.mjs aur "$V" /home/u/.config/lemonsees/config lemonsees
             pacman -R --noconfirm lemonsees-bin
